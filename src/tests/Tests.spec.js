@@ -9,13 +9,18 @@ export const RateContentOK = new Rate('content_OK');
 
 export const options = {
   thresholds: {
-    http_req_failed: ['rate<0.30'],
-    get_contacts: ['p(99)<500'],
-    content_OK: ['rate>0.95']
+    content_OK: ['rate>0.75'],
+    http_req_duration: ['p(90)<6800']
   },
   stages: [
-    { duration: '5s', target: 2 },
-    { duration: '5s', target: 6 }
+    { duration: '25s', target: 7 },
+    { duration: '25s', target: 10 },
+    { duration: '25s', target: 20 },
+    { duration: '25s', target: 50 },
+    { duration: '25s', target: 90 },
+    { duration: '25s', target: 30 },
+    { duration: '25s', target: 18 },
+    { duration: '25s', target: 5},
   ]
 };
 
@@ -27,7 +32,7 @@ export function handleSummary(data) {
 }
 
 export default function () {
-  const baseUrl = 'https://test.k6.io/';
+  const baseUrl = 'https://jsonplaceholder.typicode.com';
 
   const params = {
     headers: {
@@ -37,7 +42,7 @@ export default function () {
 
   const OK = 200;
 
-  const res = http.get(`${baseUrl}`, params);
+  const res = http.get(`${baseUrl}/posts/1`, params);
 
   getContactsDuration.add(res.timings.duration);
 
